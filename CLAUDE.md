@@ -101,7 +101,9 @@ Both accept `-help` (q) / `--help` (Python).
 # Regenerate dashboard data for a size (also refreshes querymeta.generated.js)
 uv run pysrc/convertToJSFormat.py ./results/inmemory/${SIZE} ./results/inmemory/${SIZE}/data.generated.js
 
-# Query parameter files for a new SIZE
+# From the repository root, check the infrequent set and generate parameters for a new SIZE.
+# multi:1000infreq is a stable tag for up to 1000 distinct names (README).
+q test/infrequent.q
 q artifacts/parameters/genParameters.q -db ${NYSEBENCHMARKDIR}/${SIZE}/kdb -dst ./artifacts/parameters/${SIZE}
 
 # Renumber the idx column after inserting a query mid-file

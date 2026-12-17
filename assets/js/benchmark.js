@@ -61,7 +61,7 @@ const instrument_freq_values = {
 };
 const instrument_multi_values = {
     '50': '50',
-    '1000infreq': '1000 infreq',
+    '1000infreq': 'up to 1000 infreq',
 };
 
 /// Values of the mandatory `complexity` column of querymeta.psv, with their selector labels.

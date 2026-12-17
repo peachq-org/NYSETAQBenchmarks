@@ -113,6 +113,9 @@ You are not limited to these presets: both parsers accept an arbitrary
 first-letter interval via `-letters` (e.g. `C-G`) — see the README's *Custom
 sizes* section.
 
+The `multi:1000infreq` list scales down on small symbol universes. Use the same
+parameter revision for every engine and avoid mixing results across revisions.
+
 `SIZE` must stay consistent across every later step — the parameter files in
 `artifacts/parameters/${SIZE}` and the symbol subset all key off it. If the user
 changes `SIZE`, re-run Steps 2–3.
