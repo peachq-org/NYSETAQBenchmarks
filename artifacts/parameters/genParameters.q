@@ -45,8 +45,8 @@ fiftyInstrs: neg[symNr and 45]?symFreq;
 fiftyInstrs: 0N?fiftyInstrs, (50-count fiftyInstrs)?`4 / add some dummy instrument IDs
 .Q.dd[DST; `fiftyInstrs.txt] 0: string fiftyInstrs
 
-thousandInfreqInstrs: @[; (symNr-1) and til[980] + count[symFreq] div 10] symFreq; / many, but small quote count symbols
-thousandInfreqInstrs: 0N?thousandInfreqInstrs, (1000-count thousandInfreqInstrs)?`4 / add some dummy instrument IDs
+\l artifacts/parameters/infrequent.q
+thousandInfreqInstrs: infrequentSet symFreq
 .Q.dd[DST; `thousandInfreqInstrs.txt] 0: string thousandInfreqInstrs
 
 / time bucket lower bounds:

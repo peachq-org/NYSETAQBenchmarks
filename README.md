@@ -725,6 +725,24 @@ and multi query appears twice, split into variants:
   `multi:1000infreq` (using the `fiftyInstrs` and `thousandInfreqInstrs`
   parameters).
 
+The tag `multi:1000infreq` and the filename stay fixed across sizes so that all
+engines read the same list. The list contains **up to 1,000 distinct names**.
+The generator ranks symbols by increasing quote count on the first date and
+starts at zero-based rank `floor(n/10)`. If 980 symbols remain, it takes 980
+and adds 20 intentional misses. Otherwise it takes `max(1, floor(n/10))`
+symbols and adds one miss per 49 hits, rounded to the nearest integer with
+a minimum of one. This avoids repeating the busiest symbol on small inputs.
+
+The fork's test, tiny and small fixtures use the scaled rule. The 50-name
+workload is unchanged. Record the parameter directory and revision with
+your results. Older small-set timings and output hashes for these queries
+are not comparable. Regeneration now writes real symbols in frequency order
+followed by deterministic misses. Existing larger fixtures keep their original
+order and names. For a different symbol universe regenerate the files
+from the repository root with
+`q artifacts/parameters/genParameters.q -db DB -dst DST` and give every
+engine the same destination directory.
+
 Both runners accept an optional `-instrument` parameter that runs only the
 queries with that scope. A base scope like `single` or `multi` also matches its
 variants, or you can select one exactly with e.g. `single:frequent` or
